@@ -33,9 +33,6 @@ if ($imgClass) {
         'img' => [
             'shared' => $imgAttributes,
         ],
-        'picture' => [
-            'shared' => [],
-        ],
         'sources' => [
             'shared' => ['sizes' => $sizes],
         ],
