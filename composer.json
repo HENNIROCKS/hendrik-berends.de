@@ -23,7 +23,7 @@
   "require": {
     "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
     "getkirby/cms": "^5.2",
-    "timnarr/kirby-imagex": "^0.1.4",
+    "timnarr/kirby-imagex": "^0.5.1",
     "distantnative/retour-for-kirby": "^5.5",
     "medienbaecker/kirby-mastodon": "^2.0",
     "foerdeliebe-sh/kirby-website-carbon": "^1.0",

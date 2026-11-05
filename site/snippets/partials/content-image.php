@@ -25,15 +25,17 @@ if (isset($class)) {
     <?php snippet('imagex-picture', [
         'image' => $image,
         'ratio' => 'intrinsic',
-        'srcsetName' => 'content',
-        'imgAttributes' => [
-            'shared' => $imgShared,
-        ],
-        'pictureAttributes' => [
-            'shared' => $pictureShared,
-        ],
-        'sourcesAttributes' => [
-            'shared' => ['sizes' => $sizes],
+        'srcset' => 'content',
+        'attributes' => [
+            'img' => [
+                'shared' => $imgShared,
+            ],
+            'picture' => [
+                'shared' => $pictureShared,
+            ],
+            'sources' => [
+                'shared' => ['sizes' => $sizes],
+            ],
         ],
     ]) ?>
 <?php endif ?>

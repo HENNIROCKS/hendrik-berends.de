@@ -27,15 +27,17 @@ if ($imgClass) {
 <?php snippet('imagex-picture', [
     'image' => $image,
     'ratio' => '640/250',
-    'srcsetName' => $srcsetName ?? 'preview',
-    'critical' => $critical ?? false,
-    'imgAttributes' => [
-        'shared' => $imgAttributes,
-    ],
-    'pictureAttributes' => [
-        'shared' => [],
-    ],
-    'sourcesAttributes' => [
-        'shared' => ['sizes' => $sizes],
+    'srcset' => $srcsetName ?? 'preview',
+    'loading' => ($critical ?? false) ? 'eager' : 'lazy',
+    'attributes' => [
+        'img' => [
+            'shared' => $imgAttributes,
+        ],
+        'picture' => [
+            'shared' => [],
+        ],
+        'sources' => [
+            'shared' => ['sizes' => $sizes],
+        ],
     ],
 ]) ?>
