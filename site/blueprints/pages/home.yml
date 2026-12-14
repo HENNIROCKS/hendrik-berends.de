@@ -28,4 +28,4 @@ tabs:
   info:
     label: Info
     sections:
-      info: sections/stats-info
+      stats: sections/stats-info

@@ -3,6 +3,7 @@
 /**
  * @var \Kirby\Cms\Page $article
  * @var bool $critical
+ * @var bool $preload
  * @var bool $pinned Adds the pushpin marker
  */
 
@@ -42,6 +43,7 @@ $date         = $article->date();
             'alt' => $image->alt(),
             'imgClass' => 'rounded-t-md',
             'critical' => $critical ?? false,
+            'preload' => $preload ?? false,
             'srcsetName' => $private ? 'preview-private' : 'preview',
         ]) ?>
     <?php endif ?>

@@ -23,11 +23,12 @@ use Kirby\Toolkit\Str;
 
         <?php snippet('tags/tagcloud') ?>
 
-        <?php if ($page->pinned()->isNotEmpty() && !$tag = param('tag')): ?>
+        <?php $showPinned = $page->pinned()->isNotEmpty() && !$tag = param('tag') ?>
+        <?php if ($showPinned): ?>
             <?php snippet('blog/articles', ['articles' => $page->pinned()->toPages(), 'pinned' => true]) ?>
         <?php endif ?>
 
-        <?php snippet('blog/articles', ['articles' => $articles, 'id' => 'artikel-liste']) ?>
+        <?php snippet('blog/articles', ['articles' => $articles, 'id' => 'artikel-liste', 'preload' => !$showPinned]) ?>
 
         <?php snippet('blog/pagination', ['pagination' => $pagination, 'tag' => $tag]) ?>
     </section>

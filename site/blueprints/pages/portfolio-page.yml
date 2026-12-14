@@ -6,6 +6,10 @@ tabs:
   content:
     columns:
       right:
-        fields:
-          previewimage: fields/files/files-previewimage
-          tags: fields/tags/tags-tags
+        sections:
+          fields:
+            type: fields
+            fields:
+              tags: fields/tags/tags-tags
+          published: false
+          drafts: false

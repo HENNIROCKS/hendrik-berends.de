@@ -25,7 +25,7 @@ if (isset($class)) {
     <?php snippet('imagex-picture', [
         'image' => $image,
         'ratio' => 'intrinsic',
-        'srcset' => 'content',
+        'preset' => 'content',
         'attributes' => [
             'img' => [
                 'shared' => $imgShared,

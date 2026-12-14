@@ -14,7 +14,7 @@
     <?php if ($showDate == true): ?>
         <?= $page->date()->toDate('d. MMMM YYYY') ?>
     <?php elseif ($showTags == true): ?>
-        <?= $page->tags()->toTags() ?>
+        <?= $page->tags() ?>
     <?php endif ?>
 
     <?php if ($page->hasNextListed()): ?>

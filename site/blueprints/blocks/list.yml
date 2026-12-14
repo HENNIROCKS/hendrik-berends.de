@@ -8,7 +8,8 @@ preview: list
 # panel: the `list` field type defaults `nodes` to `null`, and `null` is
 # dropped from the field props sent to the panel, so the node list never
 # arrives there. The ul/ol buttons still show, only `<ol>` is discarded on
-# save. Verified with Kirby 5.5.3.
+# save. The PHP half (a null `nodes` is dropped from the props) checked with
+# Kirby 6.0.2; the Panel half last verified with Kirby 5.5.3.
 #
 # So do not delete this file while that core behaviour stands.
 fields:

@@ -15,6 +15,7 @@
   <script>
     document.documentElement.classList.add('js')
   </script>
+  <?php stack('imagex-preloads') ?>
   <?php snippet('head') ?>
   <?php snippet('schemas/schema-website') ?>
   <?php snippet('schemas/schema-person') ?>

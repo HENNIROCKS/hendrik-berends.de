@@ -5,6 +5,8 @@
  * @var string $alt
  * @var string $imgClass Classes for the <img>; the <picture> gets none
  * @var bool $critical
+ * @var bool $preload Preloads the image with high fetch priority; meant for
+ *                    the one image per page that is the LCP candidate
  * @var string $srcsetName
  */
 
@@ -27,8 +29,9 @@ if ($imgClass) {
 <?php snippet('imagex-picture', [
     'image' => $image,
     'ratio' => '640/250',
-    'srcset' => $srcsetName ?? 'preview',
+    'preset' => $srcsetName ?? 'preview',
     'loading' => ($critical ?? false) ? 'eager' : 'lazy',
+    'preload' => $preload ?? false,
     'attributes' => [
         'img' => [
             'shared' => $imgAttributes,

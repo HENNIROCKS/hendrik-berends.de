@@ -3,6 +3,7 @@
 /**
  * @var \Kirby\Cms\Page $article
  * @var bool $critical
+ * @var bool $preload
  */
 
 $url          = $article->url();
@@ -19,7 +20,7 @@ $firstImage   = $article->images()->first();
     <a class="absolute h-full w-full" href="<?= $url ?>" aria-label="<?= esc($title) ?>"></a>
 
     <?php if ($image = $previewImage ?? $firstImage): ?>
-        <?php snippet('partials/preview-image', ['image' => $image, 'alt' => $image->alt(), 'imgClass' => 'rounded-t-md', 'critical' => $critical ?? false]) ?>
+        <?php snippet('partials/preview-image', ['image' => $image, 'alt' => $image->alt(), 'imgClass' => 'rounded-t-md', 'critical' => $critical ?? false, 'preload' => $preload ?? false]) ?>
     <?php endif ?>
 
     <h3 class="py-md font-bold text-lg">

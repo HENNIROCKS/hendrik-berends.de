@@ -4,9 +4,12 @@
  * @var \Kirby\Cms\Pages $articles
  * @var bool $pinned Renders the highlighted list: wider columns, pushpin marker
  * @var string $id Anchor target, optional
+ * @var bool $preload Preloads the first image; off when an earlier list on
+ *                    the page already holds the LCP candidate
  */
 
-$pinned = $pinned ?? false;
+$pinned  = $pinned ?? false;
+$preload = $preload ?? true;
 
 // Both variants are spelled out in full instead of appending a column
 // override to a shared base list: where two utilities set the same
@@ -26,6 +29,7 @@ $listClasses = $pinned
             <?php snippet('blog/article', [
                 'article' => $article,
                 'critical' => $index < $criticalCount,
+                'preload' => $preload && $index === 0,
                 'pinned' => $pinned,
             ]) ?>
             <?php $index++ ?>

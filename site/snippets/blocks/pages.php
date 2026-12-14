@@ -4,6 +4,14 @@
  * @var \Kirby\Cms\Block $block
  */
 
+// The previews are only the page's top images – loaded eagerly, the first
+// one preloaded – when no image-bearing block renders above this one in the
+// same column. Blocks in earlier layout rows are not taken into account.
+$imageBlocks = ['gallery', 'image', 'pages', 'randomimage', 'slider'];
+$isTopImage = $block->prevAll()
+    ->filter(fn ($sibling) => in_array($sibling->type(), $imageBlocks, true))
+    ->isEmpty();
+
 ?>
 
 <div class="mb-xl flex flex-col items-center">
@@ -22,7 +30,7 @@
                 <a class="absolute h-full w-full" href="<?= $article->url() ?>" title="<?= esc($article->title()) ?>"></a>
 
                 <?php if ($image = $article->previewimage()->toFile() ?? $article->images()->first()): ?>
-                    <?php snippet('partials/preview-image', ['image' => $image, 'alt' => $article->title(), 'imgClass' => 'rounded-t-md', 'critical' => $index < $criticalCount]) ?>
+                    <?php snippet('partials/preview-image', ['image' => $image, 'alt' => $article->title(), 'imgClass' => 'rounded-t-md', 'critical' => $isTopImage && $index < $criticalCount, 'preload' => $isTopImage && $index === 0]) ?>
                 <?php endif ?>
 
                 <span class="py-[1em]">

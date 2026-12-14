@@ -11,7 +11,7 @@
         <?php $criticalCount = kirby()->option('preview-image.criticalCount', 6) ?>
         <?php $index = 0 ?>
         <?php foreach ($articles as $article): ?>
-            <?php snippet('portfolio/article', ['article' => $article, 'critical' => $index < $criticalCount]) ?>
+            <?php snippet('portfolio/article', ['article' => $article, 'critical' => $index < $criticalCount, 'preload' => $index === 0]) ?>
             <?php $index++ ?>
         <?php endforeach ?>
     </div>

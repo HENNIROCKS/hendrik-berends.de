@@ -31,7 +31,10 @@ $allowedIcons = [
 <ul<?= $class ? ' class="' . esc($class) . '"' : '' ?>>
   <?php foreach (collection('links') as $link): ?>
     <?php
-    $scheme = strtolower((string)parse_url($link->url()->value(), PHP_URL_SCHEME));
+    // Some URLs are stored as folded YAML blocks (`url: >`), which keep a
+    // trailing line break.
+    $url = trim((string)$link->url()->value());
+    $scheme = strtolower((string)parse_url($url, PHP_URL_SCHEME));
     if ($link->display()->toBool() !== true || in_array($scheme, $allowedSchemes, true) === false) {
       continue;
     }
@@ -45,7 +48,7 @@ $allowedIcons = [
     $icon = in_array($icon, $allowedIcons, true) ? $icon : null;
     ?>
     <li<?= $itemClass ? ' class="' . esc($itemClass) . '"' : '' ?>>
-      <a href="<?= esc($link->url()) ?>" <?php if ($isExternal): ?> target="_blank" rel="<?= esc($rel) ?>" <?php endif ?> title="Weiter zu <?= esc($link->name()) ?>">
+      <a href="<?= esc($url) ?>" <?php if ($isExternal): ?> target="_blank" rel="<?= esc($rel) ?>" <?php endif ?> title="Weiter zu <?= esc($link->name()) ?>">
         <?php if ($icon): ?>
           <?php snippet('icon', ['name' => $icon]) ?>
         <?php endif ?>
